@@ -63,11 +63,14 @@ swu-checkin
 或作为 Python 模块调用：
 
 ```python
-from swu_checkin import check_in
+from swu_checkin import run_check_in
 
 # 从环境变量读取账号密码
-check_in()
+run_check_in()
 ```
+
+> 函数已从 `check_in` 更名为 `run_check_in`，避免和模块名 `swu_checkin.check_in` 撞名。
+> 旧写法 `from swu_checkin.check_in import check_in` 仍然可用。
 
 ##### Windows PowerShell
 
@@ -95,6 +98,7 @@ swu-checkin
 | 3 | 账号或密码验证失败 |
 | 4 | 连接错误或请求超时 |
 | 5 | 请假中，跳过打卡 |
+| 6 | 无法反推到签到范围内（未提交签到） |
 
 ## 项目结构
 
@@ -106,8 +110,10 @@ swu-checkin
 ├── src/
 │   └── swu_checkin/
 │       ├── __init__.py
-│       ├── check_in.py       # 主打卡脚本
+│       ├── check_in.py       # 主打卡脚本（登录 → 取信息 → 反推 → 签到）
 │       ├── get_info.py       # 信息获取模块
+│       ├── location.py       # verify 接口封装与经纬度反推
+│       ├── cache.py          # 单次 action 内的会话上下文
 │       ├── verify.py         # 登录验证模块
 │       ├── identity.py       # 身份选择处理
 │       └── des.py            # DES 加密工具
@@ -120,9 +126,10 @@ swu-checkin
 
 1. 使用校园网账号密码登录统一身份认证
 2. 通过 OCR 识别验证码自动登录
-3. 获取 token 和打卡任务信息
-4. 检测请假状态
-5. 自动填写宿舍位置信息并提交打卡
+3. 获取 token 后先取齐学号、签到地址、签到半径（宿舍接口空 body 请求即可拿到地址与半径）
+4. 检测请假状态与今日签到任务
+5. 从默认经纬度（或接口给出的坐标）开始调 verify 接口反推经纬度，直到判定落在签到范围内
+6. 坐标到范围后才提交签到表单；反推不通过就返回状态码 6，不会提交
 
 ## 环境变量配置
 
