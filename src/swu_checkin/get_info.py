@@ -351,20 +351,3 @@ def get_transition_today(token: str, timeout: int = 10) -> dict | None:
 
     records = response.get("data", {}).get("records", [])
     return records[0] if records else None
-
-
-if __name__ == "__main__":
-    # 手动调试入口：账号密码只从环境变量读取，不在源码里留明文凭据。
-    test_username = os.getenv("SWUDK_USERNAME", "").strip()
-    test_password = os.getenv("SWUDK_PASSWORD", "").strip()
-    if not test_username or not test_password:
-        raise SystemExit("请先设置 SWUDK_USERNAME / SWUDK_PASSWORD 环境变量")
-
-    token = get_token(test_username, test_password)
-    if token:
-        safe_print("登录成功", ["token"])
-        print(f"学号: {get_student_id(token)}")
-        print(f"宿舍信息: {get_dormitory(token)}")
-        print(f"今日签到任务: {get_transition_today(token)}")
-    else:
-        print("登录失败，请检查用户名和密码。")
