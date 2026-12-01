@@ -70,7 +70,6 @@ run_check_in()
 ```
 
 > 函数已从 `check_in` 更名为 `run_check_in`，避免和模块名 `swu_checkin.check_in` 撞名。
-> 旧写法 `from swu_checkin.check_in import check_in` 仍然可用。
 
 ##### Windows PowerShell
 

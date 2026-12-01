@@ -351,10 +351,5 @@ def main() -> int:
     return 0 if result in {1, 2} else 1
 
 
-# 兼容旧名字：from swu_checkin.check_in import check_in 仍然可用。
-# 包层面 swu_checkin.check_in 现在是模块本体，不再被同名函数覆盖。
-check_in = run_check_in
-
-
 if __name__ == "__main__":
     raise SystemExit(main())
