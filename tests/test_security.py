@@ -12,7 +12,7 @@ os.environ.pop("SWUDK_DEBUG_CREDENTIALS", None)
 
 def test_no_token_in_normal_output():
     """测试：正常模式下不输出 token"""
-    from swu_checkin.get_info import safe_print
+    from get_info import safe_print
 
     # 捕获标准输出
     captured_output = StringIO()
@@ -35,7 +35,7 @@ def test_no_token_in_normal_output():
 
 def test_mask_sensitive_data():
     """测试：敏感数据脱敏功能"""
-    from swu_checkin.get_info import mask_sensitive_data
+    from get_info import mask_sensitive_data
 
     # 测试长字符串脱敏
     token = "abcdefghijklmnopqrstuvwxyz123456"
@@ -71,7 +71,7 @@ def test_mask_sensitive_data():
 
 def test_debug_mode_behavior():
     """测试：调试模式行为"""
-    from swu_checkin.get_info import debug_print
+    from get_info import debug_print
 
     # 捕获标准输出
     captured_output = StringIO()
@@ -96,10 +96,10 @@ def test_debug_mode_enabled():
     # 重新导入以应用新的环境变量
     import importlib
 
-    import swu_checkin.get_info
+    import get_info
 
-    importlib.reload(swu_checkin.get_info)
-    from swu_checkin.get_info import debug_print
+    importlib.reload(get_info)
+    from get_info import debug_print
 
     # 捕获标准输出
     captured_output = StringIO()
@@ -124,7 +124,7 @@ def test_github_actions_safety():
     # 模拟 GitHub Actions 环境
     os.environ.pop("SWUDK_DEBUG_CREDENTIALS", None)
 
-    from swu_checkin.get_info import mask_sensitive_data, safe_print
+    from get_info import mask_sensitive_data, safe_print
 
     # 捕获标准输出
     captured_output = StringIO()

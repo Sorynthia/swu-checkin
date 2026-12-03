@@ -6,9 +6,9 @@ from getpass import getpass
 
 import requests
 
-from swu_checkin.cache import CheckinContext
-from swu_checkin.get_info import get_dormitory, get_student_id, get_token, get_transition_today
-from swu_checkin.location import (
+from cache import CheckinContext
+from get_info import get_dormitory, get_student_id, get_token, get_transition_today
+from location import (
     DEFAULT_CHECKIN_ORIGIN,
     SwudkVerifyError,
     parse_radius_meters,

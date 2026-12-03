@@ -7,8 +7,8 @@ import requests
 from bs4 import BeautifulSoup
 from PIL import Image
 
-from swu_checkin.des import des
-from swu_checkin.identity import submit_identity_selection_if_needed
+from des import des
+from identity import submit_identity_selection_if_needed
 
 timestamp = int(time.time() * 1000)
 

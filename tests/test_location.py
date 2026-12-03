@@ -5,8 +5,8 @@ import math
 import unittest
 from unittest.mock import patch
 
-from swu_checkin.cache import CheckinContext
-from swu_checkin.location import (
+from cache import CheckinContext
+from location import (
     DEFAULT_CHECKIN_ORIGIN,
     CheckinLocationVerification,
     offset_coordinates,
@@ -112,10 +112,10 @@ class SolverTests(unittest.TestCase):
 
 class CheckInFlowTests(unittest.TestCase):
     def setUp(self):
-        # 包 __init__ 把 check_in 名字导成了函数，这里取模块本体做打桩。
+        # 导入模块本体以便对流程依赖进行打桩。
         import importlib
 
-        self.module = importlib.import_module("swu_checkin.check_in")
+        self.module = importlib.import_module("check_in")
         self.posted: list[dict] = []
         self.dormitory_calls = 0
 

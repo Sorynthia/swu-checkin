@@ -10,8 +10,8 @@ import requests
 from bs4 import BeautifulSoup
 from PIL import Image
 
-from swu_checkin.des import des
-from swu_checkin.identity import submit_identity_selection_if_needed
+from des import des
+from identity import submit_identity_selection_if_needed
 
 # ===== 常量定义 =====
 CAS_LOGIN_URL = "https://of.swu.edu.cn/cas/oauth/login/SWU_CAS2_FEDERAL"

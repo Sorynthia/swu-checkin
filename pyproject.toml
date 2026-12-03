@@ -15,15 +15,22 @@ dependencies = [
     "ddddocr>=1.4.0",
 ]
 
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.11.0",
+]
+
 [project.scripts]
-swu-checkin = "swu_checkin.check_in:main"
+swu-checkin = "check_in:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
-[tool.hatchling.build.targets.wheel]
-packages = ["src/swu_checkin"]
+[tool.hatch.build.targets.wheel]
+only-include = ["src/*.py"]
+sources = ["src"]
 
 [tool.ruff]
 target-version = "py313"

@@ -1,62 +1,39 @@
 # 贡献指南
 
-感谢你考虑为本项目做出贡献！
-
-## 如何贡献
-
-### 报告问题
-
-- 使用 GitHub Issues 报告 bug 或提出功能请求
-- 提供清晰的标题和详细的描述
-- 包含复现步骤、环境信息和预期行为
-
-### 提交代码
-
-1. Fork 本仓库
-2. 创建你的功能分支 (`git checkout -b feature/amazing-feature`)
-3. 提交你的修改 (`git commit -m 'Add some amazing feature'`)
-4. 推送到分支 (`git push origin feature/amazing-feature`)
-5. 创建 Pull Request
-
-### 代码规范
-
-- Python 代码遵循 PEP 8
-- TypeScript/React 代码遵循项目 ESLint 配置
-- 提交信息使用清晰的中文或英文描述
-- 添加必要的注释和文档
-
-### Pull Request 要求
-
-- 确保代码通过现有测试
-- 对于新功能，添加相应的测试用例
-- 更新相关文档
-- 保持提交历史清晰
+欢迎通过 Issue 和 Pull Request 报告问题或提交改进。报告问题时请提供复现步骤、Python 版本、运行方式和脱敏后的错误信息；不要附上账号、密码、token、验证码或其他个人信息。
 
 ## 开发环境
 
-### Python 项目
+项目要求 Python 3.13 或更高版本。推荐在虚拟环境中安装开发依赖：
 
-推荐使用 uv 管理依赖：
-
-```bash
-uv sync
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
 ```
 
-### Node.js 项目
+Linux/macOS 激活命令为 `source .venv/bin/activate`。
 
-推荐使用 pnpm：
+## 项目布局
 
-```bash
-pnpm install
+运行模块直接放在 `src/` 根目录，例如 `src/check_in.py`。本项目采用扁平模块布局，不要新建 `src/swu_checkin/` 包目录。模块之间使用顶层导入；命令行入口和 GitHub Actions 调用方式为 `check_in`。
+
+## 验证修改
+
+提交前在仓库根目录运行完整测试和 lint：
+
+```powershell
+python -m pytest
+python -m ruff check .
 ```
 
-## 行为准则
+涉及打包、模块导入或命令行入口的修改，还应确认可编辑安装成功，并能解析 `swu-checkin` 命令入口。新增行为应配套测试，相关操作或配置变化应更新 README 或 GitHub Actions 指南。
 
-- 尊重所有贡献者
-- 保持友好和专业的交流
-- 接受建设性的批评
-- 关注项目目标和用户需求
+## Pull Request
 
-## 许可证
+- 描述问题、实现方式和用户可见影响。
+- 列出实际运行过的测试和检查命令及结果。
+- 避免夹带无关格式化或依赖升级。
+- 不提交 `.venv`、缓存文件、凭证或运行日志。
 
-提交代码即表示你同意你的贡献使用项目的 MIT 许可证。
+提交贡献即表示你同意该贡献按项目的 MIT License 发布。
