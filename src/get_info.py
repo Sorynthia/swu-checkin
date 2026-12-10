@@ -19,7 +19,6 @@ CAS_SERVICE = "https://of.swu.edu.cn/gateway/fighter-middle/api/integrate/uaap/c
 CAS_LOGIN_ENTRY_URL = f"{CAS_LOGIN_URL}?service={CAS_SERVICE}"
 IDM_BASE_URL = "https://idm.swu.edu.cn/am"
 IDM_VALIDATE_CODE_URL = "https://idm.swu.edu.cn/am/validate.code"
-CAS_CALLBACK_URL = "https://of.swu.edu.cn/cas/oauth/callback/SWU_CAS2_FEDERAL"
 TOKEN_EXCHANGE_URL = "https://of.swu.edu.cn/gateway/fighter-middle/api/integrate/uaap/cas/exchange-token"
 USER_INFO_URL = "https://of.swu.edu.cn/gateway/fighter-middle/api/auth/user"
 DORMITORY_URL = "https://of.swu.edu.cn/gateway/fighter-baida/api/cqlc/getDormitory"
@@ -74,34 +73,6 @@ def debug_print(message: object) -> None:
     """
     if os.getenv("SWUDK_DEBUG_CREDENTIALS") == "1":
         print(f"[DEBUG] {message}")
-
-
-def transform_ticket(ticket: str) -> str:
-    """
-    转换 ticket 编码
-    数字: +5 模 10
-    大写字母: +10 (超Z循环)
-    小写字母: +15 (超z循环)
-    """
-    result = ""
-    for char in ticket:
-        if char in "-:/":
-            result += char
-        elif "0" <= char <= "9":
-            result += str((int(char) + 5) % 10)
-        elif "A" <= char <= "Z":
-            new_ord = ord(char) + 10
-            if new_ord > ord("Z"):
-                new_ord -= 26
-            result += chr(new_ord)
-        elif "a" <= char <= "z":
-            new_ord = ord(char) + 15
-            if new_ord > ord("z"):
-                new_ord -= 26
-            result += chr(new_ord)
-        else:
-            result += char
-    return result
 
 
 def build_idm_login_url(state: str) -> str:
