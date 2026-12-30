@@ -31,6 +31,9 @@ ENV/
 .env.*
 !.env.example
 
+# Local sessions, cookies, and saved addresses
+.private/
+
 # IDE
 .vscode/
 .idea/
@@ -44,5 +47,6 @@ Thumbs.db
 
 # Testing
 .pytest_cache/
+.ruff_cache/
 .coverage
 htmlcov/
